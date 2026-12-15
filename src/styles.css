@@ -1,0 +1,503 @@
+/*
+ * JSON Grid View styles.
+ * Everything is scoped under .json-grid-container (the grid) or .jg-editor
+ * (the input), and every variable is prefixed --jg-, so nothing here changes
+ * the host site's theme.
+ */
+
+.json-grid-container,
+.jg-editor,
+.jg-scroll {
+  --jg-text: hsl(0 0% 92%);
+  --jg-muted: hsl(0 0% 58%);
+  --jg-key: hsl(0 0% 78%);
+  --jg-string: hsl(142 70% 65%);
+  --jg-number: hsl(200 95% 70%);
+  --jg-boolean: hsl(280 65% 72%);
+  --jg-null: hsl(0 0% 52%);
+  --jg-toggle: hsl(45 90% 60%);
+  --jg-surface: hsl(0 0% 12%);
+  --jg-header: hsl(0 0% 9%);
+  --jg-row-hover: hsl(0 0% 14%);
+  --jg-border: hsl(0 0% 20%);
+  --jg-accent: hsl(186 100% 50%);
+  --jg-selected: hsl(186 100% 50% / 0.16);
+  --jg-match: hsl(45 90% 60% / 0.2);
+  --jg-match-active: hsl(45 90% 60% / 0.45);
+  --jg-scrollbar: hsl(0 0% 35%);
+  --jg-scrollbar-track: hsl(0 0% 8%);
+}
+
+/* ---------------------------------------------------------------- Editor */
+
+.jg-editor {
+  position: relative;
+}
+
+/* The textarea and the highlighted layer must share every metric that affects
+   where characters land, or the caret drifts away from the visible text. */
+.jg-editor-layer {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  /* Always show the vertical scrollbar in both layers so their text widths match. */
+  overflow-x: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.jg-editor-input {
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: var(--jg-text, hsl(0 0% 92%));
+  caret-color: #fff;
+}
+
+.jg-editor .jg-editor-input::selection {
+  background: hsl(186 100% 50% / 0.35);
+  color: #fff;
+}
+
+.jg-editor-input::placeholder {
+  color: hsl(0 0% 45%);
+}
+
+/* ------------------------------------------------------------ Scrollbars */
+
+.jg-editor-layer,
+.jg-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--jg-scrollbar) var(--jg-scrollbar-track);
+}
+
+.jg-editor-layer::-webkit-scrollbar,
+.jg-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.jg-editor-layer::-webkit-scrollbar-track,
+.jg-scroll::-webkit-scrollbar-track {
+  background: var(--jg-scrollbar-track);
+  border-radius: 4px;
+}
+
+.jg-editor-layer::-webkit-scrollbar-thumb,
+.jg-scroll::-webkit-scrollbar-thumb {
+  background: var(--jg-scrollbar);
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ Grid */
+
+.json-grid-container {
+  color: var(--jg-text);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container [hidden] {
+  display: none !important;
+}
+
+.json-grid-container button {
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.json-grid-container button:focus-visible,
+.json-grid-container a:focus-visible {
+  outline: 2px solid var(--jg-accent);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+.json-grid-container .jg-node {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.json-grid-container .jg-node-body {
+  margin-top: 0.25rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.json-grid-container .jg-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+  max-width: 100%;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--jg-surface);
+  color: var(--jg-toggle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  user-select: none;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.json-grid-container .jg-toggle:hover {
+  background: var(--jg-row-hover);
+}
+
+.json-grid-container .jg-preview {
+  min-width: 0;
+  color: var(--jg-muted);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Tables */
+
+.json-grid-container .jg-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  box-sizing: border-box;
+}
+
+.json-grid-container .jg-table th,
+.json-grid-container .jg-table td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--jg-border);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-key-cell {
+  width: 1%;
+  white-space: normal;
+  max-width: 12rem;
+  min-width: 4.5rem;
+  background: var(--jg-header);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-value-cell {
+  width: 99%;
+  min-width: 0;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-key {
+  color: var(--jg-key);
+  font-weight: 500;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.json-grid-container .jg-key:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.json-grid-container .jg-index-cell {
+  width: 2.25rem;
+  min-width: 2.25rem;
+  max-width: 2.25rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.json-grid-container .jg-index {
+  color: var(--jg-number);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Cards view */
+
+.json-grid-container .jg-card-cell {
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.json-grid-container .jg-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.json-grid-container .jg-card-row {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--jg-border);
+}
+
+.json-grid-container .jg-card-row:last-child {
+  border-bottom: 0;
+}
+
+.json-grid-container .jg-card-key {
+  flex: 0 0 7.5rem;
+  max-width: 35%;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  background: var(--jg-header);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.json-grid-container .jg-card-value {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Table view */
+
+.json-grid-container .jg-data-table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: auto;
+}
+
+.json-grid-container .jg-data-table thead th {
+  background: var(--jg-header);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-index-head {
+  color: var(--jg-muted);
+  text-align: center;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  white-space: nowrap;
+}
+
+.json-grid-container .jg-sort {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  color: var(--jg-key);
+  font-weight: 500;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-sort-icon {
+  font-size: 0.625rem;
+  color: var(--jg-toggle);
+  flex-shrink: 0;
+}
+
+.json-grid-container .jg-data-table td {
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-data-table tbody tr:hover {
+  background: var(--jg-row-hover);
+}
+
+.json-grid-container .jg-missing {
+  background: hsl(0 0% 100% / 0.025);
+}
+
+/* List toolbars and paging */
+
+.json-grid-container .jg-array {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.json-grid-container .jg-array-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.json-grid-container .jg-chip {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--jg-border);
+  border-radius: 0.375rem;
+  background: var(--jg-surface);
+  color: hsl(0 0% 82%);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+.json-grid-container .jg-chip:hover {
+  background: var(--jg-row-hover);
+  color: #fff;
+}
+
+.json-grid-container .jg-segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--jg-border);
+  border-radius: 0.375rem;
+}
+
+.json-grid-container .jg-segmented .jg-chip {
+  border: 0;
+  border-radius: 0;
+}
+
+.json-grid-container .jg-segmented .jg-chip + .jg-chip {
+  border-left: 1px solid var(--jg-border);
+}
+
+.json-grid-container .jg-chip[aria-pressed="true"] {
+  background: hsl(0 0% 95%);
+  color: #000;
+}
+
+.json-grid-container .jg-more-row td {
+  color: var(--jg-muted);
+}
+
+.json-grid-container .jg-more-row .jg-chip {
+  margin-left: 0.5rem;
+}
+
+/* Values */
+
+.json-grid-container .jg-primitive {
+  display: inline;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-value {
+  display: inline;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.json-grid-container .jg-string {
+  color: var(--jg-string);
+}
+
+.json-grid-container .jg-number {
+  color: var(--jg-number);
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.json-grid-container .jg-boolean {
+  color: var(--jg-boolean);
+}
+
+.json-grid-container .jg-null,
+.json-grid-container .jg-empty {
+  color: var(--jg-null);
+  font-style: italic;
+}
+
+.json-grid-container .jg-link {
+  text-decoration: underline;
+  text-decoration-color: hsl(142 70% 65% / 0.4);
+  text-underline-offset: 2px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.json-grid-container .jg-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.json-grid-container .jg-schema-type {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.json-grid-container .jg-exact {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+  word-break: break-all;
+}
+
+.json-grid-container .jg-annotation {
+  margin-left: 0.375rem;
+  color: var(--jg-muted);
+  font-size: 0.6875rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Search matches and selection. Order matters: the active match wins. */
+
+.json-grid-container .jg-match {
+  background-color: var(--jg-match);
+  border-radius: 2px;
+}
+
+.json-grid-container .jg-selected {
+  background-color: var(--jg-selected);
+  box-shadow: inset 0 0 0 1px var(--jg-accent);
+  border-radius: 2px;
+}
+
+.json-grid-container .jg-match-active {
+  background-color: var(--jg-match-active);
+  box-shadow: inset 0 0 0 1px var(--jg-toggle);
+}
