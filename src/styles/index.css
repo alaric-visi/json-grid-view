@@ -1,0 +1,12 @@
+/* Entry point. Layers run from general to specific; later layers win whatever their selectors'
+   specificity, so nothing needs !important. Vite inlines the imports into one stylesheet.
+   Shares its design language with On-Page Keyword Analysis. */
+@layer tokens, base, layout, components, grid, utilities;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./controls.css";
+@import "./feedback.css";
+@import "./dialog.css";
+@import "./grid.css";

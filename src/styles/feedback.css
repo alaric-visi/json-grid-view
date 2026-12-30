@@ -1,0 +1,248 @@
+/* Everything that tells the user what happened: messages, notices, status, toasts, the drop
+   overlay and the empty state. */
+@layer components {
+  .message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding: 10px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    font-size: var(--fs-base);
+  }
+
+  .message > :first-child {
+    flex: 1 1 220px;
+  }
+
+  .message.is-poor {
+    border-color: var(--poor-border);
+    background: var(--poor-bg);
+    color: var(--poor);
+  }
+
+  .message.is-warning {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .message-note {
+    color: var(--text-muted);
+  }
+
+  .output-body > .message {
+    margin-bottom: var(--space-4);
+  }
+
+  .editor-feedback:empty {
+    display: none;
+  }
+
+  .notice {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    max-height: 30dvh;
+    margin: 0 var(--space-6) var(--space-3);
+    padding: 10px 10px 10px 16px;
+    overflow-y: auto;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+  }
+
+  .notice > :first-child {
+    align-self: center;
+  }
+
+  .notice-warning {
+    color: var(--warn);
+  }
+
+  /* --- Status in the editor footer -------------------------------------------------- */
+  .status-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .status-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    box-shadow: 0 0 0 3px var(--fill-2);
+  }
+
+  .status-badge[data-state="ok"] .status-badge-dot {
+    background: var(--good);
+    box-shadow: 0 0 0 3px var(--good-bg);
+  }
+
+  .status-badge[data-state="error"] .status-badge-dot {
+    background: var(--poor);
+    box-shadow: 0 0 0 3px var(--poor-bg);
+  }
+
+  /* --- Toast ------------------------------------------------------------------------ */
+  .toast-container {
+    position: fixed;
+    right: var(--space-6);
+    bottom: 60px;
+    z-index: var(--z-toast);
+    max-width: min(420px, calc(100vw - 2 * var(--space-4)));
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-ink);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-inverse);
+    font-weight: 500;
+    cursor: pointer;
+    animation: toast-in var(--dur) var(--ease) both;
+  }
+
+  .toast::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7fc79b;
+  }
+
+  .toast-error::before {
+    background: #f08a96;
+  }
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+
+  .drop-overlay {
+    position: fixed;
+    inset: var(--space-4);
+    z-index: var(--z-overlay);
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius-lg);
+    background: rgba(246, 245, 243, 0.94);
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    pointer-events: none;
+  }
+
+  /* --- Empty state: a headline on the stage, then the steps as numbered rows ------------- */
+  .empty-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    max-width: 720px;
+    margin-inline: auto;
+    padding-top: clamp(var(--space-6), 8vh, 88px);
+  }
+
+  .empty-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 7cqi, var(--fs-3xl));
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+
+  .empty-subtitle {
+    color: var(--text-muted);
+    font-size: 17px;
+  }
+
+  .empty-steps {
+    width: 100%;
+    margin-top: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    list-style: none;
+    counter-reset: empty-step;
+  }
+
+  .empty-steps li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    counter-increment: empty-step;
+  }
+
+  .empty-steps li::before {
+    content: counter(empty-step, decimal-leading-zero);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty-steps li:first-child {
+    border-top-color: var(--accent);
+  }
+
+  .empty-steps li:first-child,
+  .empty-steps li:first-child::before {
+    color: var(--accent-text);
+  }
+
+  .samples {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .samples-label {
+    color: var(--text-muted);
+  }
+
+  .sample-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .sample-chip {
+    min-height: 36px;
+    padding: 6px 16px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-sm);
+    transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .sample-chip:hover {
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  @media (max-width: 900px) {
+    .notice {
+      margin-inline: var(--space-4);
+    }
+
+    .toast-container {
+      inset: auto var(--space-3) calc(var(--view-bar-h) + var(--space-3) + env(safe-area-inset-bottom));
+      max-width: none;
+    }
+  }
+}

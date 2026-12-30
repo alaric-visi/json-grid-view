@@ -1,0 +1,384 @@
+/* The JSON grid. Every rule is scoped to .json-grid-container and only needs tokens.css, so
+   JSONGrid can be reused without the rest of the app. */
+@layer components {
+  .card {
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-md);
+  }
+
+  .grid-card {
+    padding: var(--space-4);
+    transition: opacity var(--dur) ease;
+  }
+
+  .grid-card.is-stale {
+    opacity: 0.6;
+  }
+}
+
+@layer grid {
+  .json-grid-container {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    [hidden] {
+      display: none;
+    }
+
+    button {
+      border: none;
+      background: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    /* --- Opening and closing ------------------------------------------------------ */
+    .jg-node-body {
+      margin-top: 6px;
+    }
+
+    .jg-toggle {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      max-width: 100%;
+      padding: 2px 10px 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--fill-1);
+    }
+
+    .jg-toggle:hover {
+      background: var(--fill-2);
+    }
+
+    /* A chevron that turns when open */
+    .jg-toggle::before {
+      content: "";
+      flex: none;
+      align-self: center;
+      width: 6px;
+      height: 6px;
+      margin-right: 2px;
+      border: solid var(--text-dim);
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(-45deg);
+      transition: transform var(--dur-fast) ease;
+    }
+
+    .jg-toggle[aria-expanded="true"]::before {
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    .jg-count {
+      flex: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .jg-preview {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--accent-text);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* --- Tables -------------------------------------------------------------------- */
+    .jg-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-block: 1px solid var(--border);
+    }
+
+    .jg-table th,
+    .jg-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border-light);
+      font-weight: 400;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .jg-table > tbody > tr:last-child > * {
+      border-bottom: none;
+    }
+
+    .jg-key-cell {
+      width: 1%;
+      min-width: 88px;
+    }
+
+    /* Values take the space left over: max-width 0 stops wide content stretching the table */
+    .jg-value-cell,
+    .jg-table .jg-card-cell {
+      width: 99%;
+      max-width: 0;
+    }
+
+    .jg-key {
+      display: inline-block;
+      max-width: 180px;
+      padding: 0;
+      color: var(--text-muted);
+      font-weight: 500;
+      overflow-wrap: break-word;
+    }
+
+    .jg-key:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-line);
+      text-underline-offset: 3px;
+    }
+
+    .jg-index-cell,
+    .jg-index-head {
+      min-width: 44px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .jg-index {
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* --- Cards ---------------------------------------------------------------------- */
+    .jg-table .jg-card-cell {
+      padding: 0 0 0 var(--space-3);
+    }
+
+    .jg-card-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .jg-card-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Hugs its text, so a highlight never fills the height of an open row */
+    .jg-card-key {
+      place-self: start;
+      max-width: 120px;
+      margin: 7px 0;
+    }
+
+    .jg-card-value {
+      min-width: 0;
+      padding: 7px 0;
+    }
+
+    /* --- Data tables: columns keep a readable width and the table scrolls sideways ----- */
+    .jg-table-scroll {
+      overflow-x: auto;
+    }
+
+    .jg-data-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .jg-data-table thead th:has(.jg-sort) {
+      padding: 0;
+    }
+
+    .jg-data-table > tbody > tr:hover {
+      background: var(--fill-1);
+    }
+
+    .jg-data-table .jg-value-cell {
+      width: auto;
+      min-width: 72px;
+      max-width: 420px;
+    }
+
+    .jg-data-table .jg-number {
+      white-space: nowrap;
+    }
+
+    .jg-data-table .jg-value-cell:has(.jg-string) {
+      min-width: 136px;
+    }
+
+    .jg-data-table .jg-value-cell:has([aria-expanded="true"]) {
+      min-width: 300px;
+    }
+
+    .jg-data-table .jg-preview {
+      max-width: 130px;
+    }
+
+    .jg-sort {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+      padding: 7px 12px;
+      font-weight: 500;
+    }
+
+    .jg-sort:hover {
+      color: var(--text);
+    }
+
+    .jg-sort::after {
+      content: "↕";
+      opacity: 0.55;
+    }
+
+    [aria-sort="ascending"] .jg-sort::after { content: "↑"; opacity: 1; }
+    [aria-sort="descending"] .jg-sort::after { content: "↓"; opacity: 1; }
+    :is([aria-sort="ascending"], [aria-sort="descending"]) .jg-sort { color: var(--accent-text); }
+
+    .jg-missing {
+      background: var(--fill-1);
+    }
+
+    /* --- List toolbar and paging ------------------------------------------------------ */
+    .jg-array-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .jg-segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-full);
+      background: var(--fill-2);
+    }
+
+    .jg-segment,
+    .jg-chip {
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .jg-segment {
+      padding: 1px 10px;
+    }
+
+    .jg-chip {
+      padding: 3px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .jg-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--fill-2);
+    }
+
+    .jg-segment:hover,
+    .jg-chip:hover {
+      color: var(--text);
+    }
+
+    .jg-segment[aria-pressed="true"] {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .jg-more-row td {
+      color: var(--text-muted);
+    }
+
+    .jg-more-row .jg-chip {
+      margin-left: var(--space-2);
+    }
+
+    /* --- Values ------------------------------------------------------------------------ */
+    .jg-value {
+      white-space: pre-wrap;
+    }
+
+    .jg-string { color: var(--json-string); }
+    .jg-boolean { color: var(--json-boolean); }
+
+    .jg-number {
+      color: var(--json-number);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jg-null,
+    .jg-empty {
+      color: var(--json-null);
+      font-style: italic;
+    }
+
+    .jg-link {
+      text-decoration: underline;
+      text-decoration-color: var(--good-border);
+      text-underline-offset: 3px;
+    }
+
+    .jg-link:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .jg-schema-type {
+      font-weight: 600;
+    }
+
+    .jg-exact {
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      cursor: help;
+    }
+
+    .jg-annotation {
+      margin-left: var(--space-2);
+      color: var(--text-dim);
+      font-size: var(--fs-xs);
+    }
+
+    /* --- Search matches and selection. Order matters: the active match wins ------------- */
+    .jg-match {
+      border-radius: var(--radius-xs);
+      background: var(--mark);
+    }
+
+    .jg-selected {
+      border-radius: var(--radius-xs);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent-line);
+    }
+
+    /* In data tables the cell stands for the key, so the value inside needs no second outline */
+    .jg-selected .jg-selected {
+      background: none;
+      box-shadow: none;
+    }
+
+    .jg-match-active {
+      background: var(--mark);
+      box-shadow: 0 0 0 2px var(--signal);
+    }
+
+    @container (max-width: 480px) {
+      .jg-card-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .jg-card-key {
+        max-width: none;
+        margin-bottom: 0;
+      }
+
+      .jg-card-value {
+        padding-top: 0;
+      }
+    }
+  }
+}

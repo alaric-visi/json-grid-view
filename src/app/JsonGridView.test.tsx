@@ -138,4 +138,32 @@ describe('JsonGridView', () => {
         expect(textarea().value).toBe('');
         expect(host.textContent).toContain('load a sample to see the grid here');
     });
+
+    it('stays empty on the next visit after being cleared', async () => {
+        localStorage.setItem('json-grid-view:input', '');
+        await mount();
+        expect(textarea().value).toBe('');
+    });
+
+    it('keeps the selection when the same data is reformatted, and drops it for a new document', async () => {
+        await mount();
+        await act(async () => $('[data-jg-key]')!.click());
+        await act(async () => buttonNamed('Minify').click());
+        expect($('.path-text')!.textContent).toBe('data["@context"]');
+        expect($('.jg-selected')).not.toBeNull();
+        await act(async () => buttonNamed('Clear').click());
+        expect($('.path-text')).toBeNull();
+    });
+
+    it('leads from the grid to an error when the editor is hidden', async () => {
+        localStorage.setItem('json-grid-view:input', '{"a":1,}');
+        await mount();
+        const workspace = $('main')!;
+        await act(async () => $('.view-btn[data-view="output"]')!.click());
+        expect(workspace.dataset.view).toBe('output');
+        await act(async () => buttonNamed('Show in editor').click());
+        await wait(50);
+        expect(workspace.dataset.view).toBe('split');
+        expect(textarea().selectionStart).toBe(7);
+    });
 });

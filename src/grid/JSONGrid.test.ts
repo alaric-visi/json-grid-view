@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { JSONGrid, PAGE_SIZE } from './json-grid';
-import { JsonPath, parseJson } from './json-tools';
+import { JSONGrid, PAGE_SIZE } from './index';
+import { JsonPath, parseJson } from '../core';
 
 let container: HTMLElement;
 
@@ -69,7 +69,7 @@ describe('JSONGrid', () => {
         expect(container.querySelector('th[aria-sort="ascending"]')).not.toBeNull();
         sortBy('clicks');
         expect(rowOrder()).toEqual(['1', '2', '0']);
-        expect(document.activeElement?.textContent).toBe('clicks▼'); // focus survives the rebuild
+        expect(document.activeElement?.textContent).toBe('clicks'); // focus survives the rebuild
         sortBy('clicks');
         expect(rowOrder()).toEqual(['0', '1', '2']);
 

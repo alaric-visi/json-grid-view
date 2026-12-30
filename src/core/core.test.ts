@@ -12,7 +12,7 @@ import {
     stringifyJson,
     toCsv,
     utf8Length,
-} from './json-tools';
+} from './index';
 
 function errorOf(text: string): JsonParseError {
     try {
@@ -205,5 +205,20 @@ describe('describeTimestamp', () => {
 describe('utf8Length', () => {
     it('counts bytes', () => {
         expect(utf8Length('aé€😀')).toBe(new TextEncoder().encode('aé€😀').length);
+    });
+});
+
+describe('nesting limit', () => {
+    const nested = (depth: number) => '['.repeat(depth) + ']'.repeat(depth);
+
+    it('rejects documents too deep to search or stringify, instead of overflowing the stack', () => {
+        expect(() => parseJson(nested(2001))).toThrow(/more than 2000 levels deep/);
+        expect(() => parseJson(nested(20000))).toThrow(JsonParseError);
+    });
+
+    it('allows the limit itself, and ignores brackets inside strings', () => {
+        expect(stringifyJson(parseJson(nested(2000)), 0)).toBe(nested(2000));
+        const text = JSON.stringify({ a: '\\"' + '['.repeat(5000) });
+        expect(parseJson(text)).toEqual(JSON.parse(text));
     });
 });
